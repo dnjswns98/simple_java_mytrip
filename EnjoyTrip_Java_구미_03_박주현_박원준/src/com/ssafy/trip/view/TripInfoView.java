@@ -198,9 +198,9 @@ public class TripInfoView {
 		
 		/* 오른쪽 화면을 위한 설정 */
 		JPanel right = new JPanel(new BorderLayout());
-		JPanel rightTop = new JPanel(new GridLayout(4, 2));
+		JPanel rightTop = new JPanel(new GridLayout(4, 2,0,5));
 
-		JPanel rightTop2 = new JPanel(new GridLayout(1, 3));
+		JPanel rightTop2 = new JPanel(new GridLayout(1, 3,0,5));
 		String[] item = { "검색조건선택", "관광지명", "주소" };
 		findC = new JComboBox<String>(item);
 		wordTf = new JTextField();
@@ -215,26 +215,28 @@ public class TripInfoView {
 		rightTop.add(rightTop2);
 		rightTop.add(new Label(""));
 		
-		JPanel rightCenter = new JPanel(new GridLayout(4,1,0,5));
+		JPanel rightCenter = new JPanel(new GridLayout(4,1,0,0));
 
 		JPanel tripPanel = new JPanel(new BorderLayout());
+		tripPanel.setBorder(null);
 		tripModel = new DefaultTableModel(title, 20);
 		tripTable = new JTable(tripModel);
 		tripPan = new JScrollPane(tripTable);
 		tripTable.setColumnSelectionAllowed(true);
 		
 		JPanel festivalPanel = new JPanel(new BorderLayout());
+		festivalPanel.setBorder(null);
 		festivalModel = new DefaultTableModel(festivalTitle, 20);  // Festival 테이블 모델
 		festivalTable = new JTable(festivalModel);
 		festivalPan = new JScrollPane(festivalTable);
 		festivalTable.setColumnSelectionAllowed(true);
 		
-		tripPanel.add(new JLabel("관광지 정보", JLabel.CENTER), "North");
+		tripPanel.add(new JLabel("관광지 정보", JLabel.CENTER));
 		rightCenter.add(tripPanel);
 		rightCenter.add(tripPan);
 		
 		
-		festivalPanel.add(new JLabel("축제 정보", JLabel.CENTER), "South");
+		festivalPanel.add(new JLabel("축제 정보", JLabel.CENTER));
 		rightCenter.add(festivalPanel);
 		rightCenter.add(festivalPan);
 		
@@ -267,15 +269,12 @@ public class TripInfoView {
 		    }
 		});
 		// complete code #01
-		searchBt.addActionListener( new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				searchTrips();
-				searchFestivals();
-			}
+		searchBt.addActionListener(e -> {
+		    searchTrips();
+		    searchFestivals();
 		});
 		// 참조코드 종료
-
+		
 		showTrips();
 		showFestivals();
 	}
