@@ -1,10 +1,11 @@
 package com.ssafy.trip.util;
 
+import java.io.File;
+import java.io.IOException;
 import java.util.List;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.ssafy.trip.model.dto.FestivalDto;
 
@@ -14,20 +15,25 @@ public class FestivalDestinationJSONParser {
 	public int num;
 	
 	public FestivalDestinationJSONParser(){
-		try {
-			loadData();
-		} catch (JsonMappingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		} catch (JsonProcessingException e) {
-			// TODO Auto-generated catch block
-			e.printStackTrace();
-		}
+			try {
+				loadData();
+			} catch (IOException e) {
+				// TODO Auto-generated catch block
+				e.printStackTrace();
+			}
 	}
-	private void loadData() throws JsonMappingException, JsonProcessingException {
+	private void loadData() throws IOException {
 		ObjectMapper om = new ObjectMapper();
-		festivalInfo = om.readValue("res/전국문화축제표준데이터.json", new TypeReference<List<FestivalDto>>() {});
+		File file = new File("res/전국문화축제표준데이터.json");
+		
+		JsonNode rootNode = om.readTree(file);  // 전체 JSON 구조 읽기
+	    JsonNode festivalsNode = rootNode.get("records");  // "festivals" 배열 추출
+	    
+		festivalInfo = om.readValue(festivalsNode.traverse(), new TypeReference<List<FestivalDto>>() {});
 		size = festivalInfo.size();
+		for(int i=0;i<size;i++) {
+			festivalInfo.get(i).setNum(i);
+		}
 	}
 	public void setFestivalInfo(List<FestivalDto> festivalInfo) {
 		this.festivalInfo = festivalInfo;

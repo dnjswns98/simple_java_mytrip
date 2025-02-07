@@ -1,40 +1,57 @@
 package com.ssafy.trip.model.dto;
 
-import java.time.LocalDate;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class FestivalDto {
 	/** 축제 식별 번호 */
 	private int num;
 	/** 축제명 */
+	@JsonProperty("축제명")
 	private String name;
 	/** 개최장소 */
+	@JsonProperty("개최장소")
 	private String destination;
 	/** 축제 시작 일자 */
-	private LocalDate startDate; 
+	@JsonProperty("축제시작일자")
+	private String startDate; 
 	/** 축제 종료 일자 */
-	private LocalDate endDate;
+	@JsonProperty("축제종료일자")
+	private String endDate;
 	/** 축제 내용 */
+	@JsonProperty("축제내용")
 	private String content;
 	/** 주관 기관명 */
+	@JsonProperty("주관기관명")
 	private String hostOrgan;
 	/** 주최 기관명 */
+	@JsonProperty("주최기관명")
 	private String manageOrgan;
 	/** 후원 기관명 */
+	@JsonProperty("후원기관명")
 	private String donateOrgan;
 	/** 전화번호 */
+	@JsonProperty("전화번호")
 	private String tel;
 	/** 홈페이지 주소 */
+	@JsonProperty("홈페이지주소")
 	private String webpage;
 	/** 관련 정보 */
+	@JsonProperty("관련정보")
 	private String info;
 	/** 소재지도로명 주소 */
+	@JsonProperty("소재지도로명주소")
 	private String streetAddress;
 	/** 소재지 지번 주소 */
-	private String lotString;
+	@JsonProperty("소재지지번주소")
+	private String lotAddress;
 	/** 위도 */
-	private double lot;
+	@JsonProperty("위도")
+	private String lot;
 	/** 경도 */
-	private double lng;
+	@JsonProperty("경도")
+	private String lng;
 	public void setNum(int num) {
 		this.num = num;
 	}
@@ -44,10 +61,10 @@ public class FestivalDto {
 	public void setDestination(String destination) {
 		this.destination = destination;
 	}
-	public void setStartDate(LocalDate startDate) {
+	public void setStartDate(String startDate) {
 		this.startDate = startDate;
 	}
-	public void setEndDate(LocalDate endDate) {
+	public void setEndDate(String endDate) {
 		this.endDate = endDate;
 	}
 	public void setContent(String content) {
@@ -74,13 +91,13 @@ public class FestivalDto {
 	public void setStreetAddress(String streetAddress) {
 		this.streetAddress = streetAddress;
 	}
-	public void setLotString(String lotString) {
-		this.lotString = lotString;
+	public void setLotAddress(String lotString) {
+		this.lotAddress = lotString;
 	}
-	public void setLot(double lot) {
+	public void setLot(String lot) {
 		this.lot = lot;
 	}
-	public void setLng(double lng) {
+	public void setLng(String lng) {
 		this.lng = lng;
 	}
 	
@@ -93,10 +110,10 @@ public class FestivalDto {
 	public String getDestination() {
 		return destination;
 	}
-	public LocalDate getStartDate() {
+	public String getStartDate() {
 		return startDate;
 	}
-	public LocalDate getEndDate() {
+	public String getEndDate() {
 		return endDate;
 	}
 	public String getContent() {
@@ -123,13 +140,13 @@ public class FestivalDto {
 	public String getStreetAddress() {
 		return streetAddress;
 	}
-	public String getLotString() {
-		return lotString;
+	public String getLotAddress() {
+		return lotAddress;
 	}
-	public double getLot() {
+	public String getLot() {
 		return lot;
 	}
-	public double getLng() {
+	public String getLng() {
 		return lng;
 	}
 	@Override
@@ -137,7 +154,7 @@ public class FestivalDto {
 		return "FestivalDao [num=" + num + ", name=" + name + ", destination=" + destination + ", startDate="
 				+ startDate + ", endDate=" + endDate + ", content=" + content + ", hostOrgan=" + hostOrgan
 				+ ", manageOrgan=" + manageOrgan + ", donateOrgan=" + donateOrgan + ", tel=" + tel + ", webpage="
-				+ webpage + ", info=" + info + ", streetAddress=" + streetAddress + ", lotString=" + lotString
+				+ webpage + ", info=" + info + ", streetAddress=" + streetAddress + ", lotString=" + lotAddress
 				+ ", lot=" + lot + ", lng=" + lng + "]";
 	}
 	
