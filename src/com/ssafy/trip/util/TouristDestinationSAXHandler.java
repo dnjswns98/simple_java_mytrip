@@ -16,7 +16,7 @@ public class TouristDestinationSAXHandler extends DefaultHandler {
 	/**
 	 * 관광지 정보를 식별하기 위한 번호로 차후 DB에서는 primary key로 대체하지만 현재 버전에서는 0번부터 순차 부여한다.
 	 */
-	private int num;
+	private int num = 0;
 	/** 관광지 정보를 담는다 */
 	private List<TripDto> trips;
 	/** 파싱힌 관광지 정보 */
@@ -27,37 +27,49 @@ public class TouristDestinationSAXHandler extends DefaultHandler {
 	public TouristDestinationSAXHandler() {
 		trips = new ArrayList<TripDto>();
 	}
-
+	
+	private String makeImagePath() {
+		StringBuilder sb = new StringBuilder("image");
+		if(num < 10) sb.append("0").append(num);
+		else sb.append(num);
+		return sb.append(".jpg").toString();
+	}
+	
 	@Override
 	public void startElement(String uri, String localName, String qName, Attributes att) {
 		temp = "";
 		if (qName.equals("record")) {
-			// complete code #04
-			// tripDto 객체를 생성(이미지 정보 세팅)하고 trips List에 추가하세요.
+			tripDto = new TripDto(num++);
+			tripDto.setImg(makeImagePath());
+			trips.add(tripDto);
 		}
 	}
 
 	@Override
 	public void endElement(String uri, String localName, String qName) {
-		if (qName.equals("관광지명")) {
-			// complete code #05
-			// 관광지명 항목을 처리하세요.
-		} else if (qName.equals("소재지도로명주소")) {
-			tripDto.setStreetAddress(temp);
-		} else if (qName.equals("소재지지번주소")) {
-			tripDto.setLotAddress(temp);
-		} else if (qName.equals("위도")) {
-			if (temp.length() != 0)
-				tripDto.setLat(Double.parseDouble(temp));
-		} else if (qName.equals("경도")) {
-			// complete code #06
-			// 경도 항목을 처리하세요.
-		} else if (qName.equals("관광지소개")) {
+		switch(qName) {
+		case "관광지명":		
+			tripDto.setTouristDestination(temp);	
+			break;
+		case "소재지도로명주소":	
+			tripDto.setStreetAddress(temp);			
+			break;
+		case "위도":
+			if(temp.length() != 0)
+				tripDto.setLat(Double.parseDouble(temp)); 
+			break;
+		case "경도":
+			if(temp.length() != 0)
+				tripDto.setLng(Double.parseDouble(temp)); 
+			break;
+		case "관광지소개":
 			tripDto.setInfo(temp);
-		} else if (qName.equals("관리기관전화번호")) {
-			// complete code #07
-			// 관리기관전화번호 항목을 처리하세요.
+			break;
+		case "관리기관전화번호":
+			tripDto.setTel(temp);
+			break;
 		}
+		
 	}
 
 	@Override
