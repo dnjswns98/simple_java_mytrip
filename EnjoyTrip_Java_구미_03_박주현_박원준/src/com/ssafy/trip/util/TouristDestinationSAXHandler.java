@@ -30,9 +30,9 @@ public class TouristDestinationSAXHandler extends DefaultHandler {
 	
 	private String makeImagePath() {
 		StringBuilder sb = new StringBuilder("image");
-		if(num < 10) sb.append("0").append(num);
-		else sb.append(num);
-		return sb.append(".jpg").toString();
+		if(num < 10) sb.append("0");
+		sb.append(num).append(".jpg");
+		return sb.toString();
 	}
 	
 	@Override
