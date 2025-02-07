@@ -13,8 +13,16 @@ public class FestivalDestinationJSONParser {
 	private int size;
 	public int num;
 	
-	public FestivalDestinationJSONParser() throws JsonMappingException, JsonProcessingException {
-		loadData();
+	public FestivalDestinationJSONParser(){
+		try {
+			loadData();
+		} catch (JsonMappingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		} catch (JsonProcessingException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 	}
 	private void loadData() throws JsonMappingException, JsonProcessingException {
 		ObjectMapper om = new ObjectMapper();

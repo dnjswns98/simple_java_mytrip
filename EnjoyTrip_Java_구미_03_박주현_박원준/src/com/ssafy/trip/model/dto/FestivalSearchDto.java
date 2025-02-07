@@ -4,10 +4,10 @@ public class FestivalSearchDto {
 	private String festivalDestination;
 	private String sido;
 	
-	public String getfestivalDestination() {
+	public String getFestivalDestination() {
 		return festivalDestination;
 	}
-	public String getSido(String sido) {
+	public String getSido() {
 		return sido;
 	}
 	public void setFestivalDestination(String festivalDestination) {
